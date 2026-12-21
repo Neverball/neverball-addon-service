@@ -6,7 +6,6 @@ defined('IN_APP') || exit;
 
 class AddonTool
 {
-    private const MAX_ZIP_SIZE = 20 * 1024 * 1024; // 20 MB
     private const MAX_FILE_COUNT = 4096;
     private const CSRF_TTL = 43200; // 12 hours
 
@@ -397,7 +396,7 @@ class AddonTool
     // Upload validation
     private static function getUploadMaxBytes(): int
     {
-        $val  = trim(ini_get('upload_max_filesize') ?: '25M');
+        $val  = trim(ini_get('upload_max_filesize') ?: '64M');
         $unit = strtolower($val[strlen($val) - 1] ?? '');
         $num  = (int) $val;
         return match ($unit) {
@@ -410,7 +409,7 @@ class AddonTool
 
     private static function getUploadMaxDisplay(): string
     {
-        $val = ini_get('upload_max_filesize') ?: '25M';
+        $val = ini_get('upload_max_filesize') ?: '64M';
         if (preg_match('/^(\d+)([KMG])?$/i', $val, $m)) {
             $unit = strtoupper($m[2] ?? '');
             return $m[1] . ' ' . ($unit ? $unit . 'B' : 'bytes');

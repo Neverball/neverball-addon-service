@@ -16,8 +16,8 @@ FROM dunglas/frankenphp:1-php8.4
 RUN install-php-extensions zip mbstring intl curl @composer
 
 # Configure PHP upload limits and error handling
-RUN echo "upload_max_filesize = 25M" > $PHP_INI_DIR/conf.d/custom.ini \
- && echo "post_max_size = 25M" >> $PHP_INI_DIR/conf.d/custom.ini \
+RUN echo "upload_max_filesize = 64M" > $PHP_INI_DIR/conf.d/custom.ini \
+ && echo "post_max_size = 66M" >> $PHP_INI_DIR/conf.d/custom.ini \
  && echo "display_errors = Off" >> $PHP_INI_DIR/conf.d/custom.ini \
  && echo "display_startup_errors = Off" >> $PHP_INI_DIR/conf.d/custom.ini \
  && echo "session.upload_progress.enabled = Off" >> $PHP_INI_DIR/conf.d/custom.ini \
