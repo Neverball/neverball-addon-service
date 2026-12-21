@@ -1,5 +1,5 @@
 # Stage 1: Build Vite frontend assets
-FROM node:20-alpine AS frontend-builder
+FROM node:26-alpine AS frontend-builder
 WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci
@@ -10,7 +10,7 @@ COPY public/ public/
 RUN npm run build
 
 # Stage 2: Final FrankenPHP runtime image
-FROM dunglas/frankenphp:1-php8.3
+FROM dunglas/frankenphp:1-php8.4
 
 # Install PHP extensions and composer
 RUN install-php-extensions zip mbstring intl curl @composer
